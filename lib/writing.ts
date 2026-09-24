@@ -39,7 +39,12 @@ export function getAllPosts(): Post[] {
 }
 
 export function getPost(slug: string): Post | null {
-  return getAllPosts().find((post) => post.slug === slug) ?? null;
+  const decoded = decodeURIComponent(slug);
+  return (
+    getAllPosts().find(
+      (post) => post.slug === slug || post.slug === decoded
+    ) ?? null
+  );
 }
 
 export function formatDate(date: string | null): string {
