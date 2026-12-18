@@ -31,7 +31,7 @@ const card =
   // Lighter fill than it looks like it needs, with the blur carrying the
   // legibility instead. The glow now sits right behind the intro, and a
   // near-opaque panel over a lit background reads as a slab rather than glass.
-  "border border-line bg-background/85 backdrop-blur-md";
+  "overflow-hidden rounded-[10px] border border-dashed border-line bg-background/85 backdrop-blur-md";
 
 export async function PreviewLink({
   href,

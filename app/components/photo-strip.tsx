@@ -122,7 +122,7 @@ export function PhotoStrip({
                 className="object-contain"
               />
             </div>
-            <div className="flex items-center gap-4 font-mono text-[0.68rem] lowercase text-faint">
+            <div className="flex items-center gap-4 border border-line bg-background/90 px-3 py-1 font-mono text-[0.68rem] lowercase text-faint backdrop-blur-sm">
               {images.length > 1 && (
                 <>
                   <button

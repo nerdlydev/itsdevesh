@@ -6,7 +6,8 @@ import type { CSSProperties, PointerEvent } from "react";
 import type { ContributionDay } from "../../lib/github";
 
 const cell =
-  "w-[var(--gh-cell)] h-[var(--gh-cell)] bg-card outline outline-white/5 -outline-offset-1 " +
+  "w-[var(--gh-cell)] h-[var(--gh-cell)] rounded-[2px] bg-[var(--gh-cell-0)] outline outline-line/30 -outline-offset-1 " +
+  "hover:outline-foreground " +
   "data-[level=1]:bg-accent/28 data-[level=2]:bg-accent/50 " +
   "data-[level=3]:bg-accent/72 data-[level=4]:bg-accent/95";
 
@@ -114,7 +115,7 @@ export function ContributionGrid({
           <div
             role="tooltip"
             style={{ left: tip.x, top: tip.y }}
-            className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full border border-line bg-card px-[0.5rem] py-[0.2rem] font-mono text-[0.62rem] whitespace-nowrap lowercase text-faint"
+            className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-[6px] border border-line bg-background/95 backdrop-blur-md px-[0.5rem] py-[0.2rem] font-mono text-[0.62rem] whitespace-nowrap lowercase text-faint shadow-lg"
           >
             <span className="text-accent">{tip.count}</span>{" "}
             {tip.count === 1 ? "contribution" : "contributions"} · {tip.when}

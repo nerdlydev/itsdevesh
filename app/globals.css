@@ -6,23 +6,17 @@
 @custom-variant hoverable (@media (hover: hover));
 
 @theme {
-  /* ── Purple-indigo dark palette (OKLCH) ──────────────────────────────────
-     Primary/accent: oklch(0.7577 0.0972 292.6953) — soft lavender-purple
-     Background:     oklch(0.2001 0.0179 284.6656) — near-black, cool blue tone
-     Card surface:   oklch(0.2406 0.0228 284.5558) — slightly lighter surface
-     Muted text:     oklch(0.7316 0.0287 285.6699)
-     Faint text:     oklch(0.5584 0.0276 285.4704) (mapped from light muted-fg)
-     Line/border:    oklch(0.3454 0.0348 284.4346)
-  */
-  --color-background: oklch(0.2001 0.0179 284.6656);
-  --color-foreground: oklch(0.9281 0.0148 286.1081);
-  --color-muted: oklch(0.7316 0.0287 285.6699);
-  --color-faint: oklch(0.5584 0.0276 285.4704);
-  --color-line: oklch(0.3454 0.0348 284.4346);
-  --color-line-strong: oklch(0.4422 0.0619 290.8786);
-  --color-accent: oklch(0.7577 0.0972 292.6953);
-  --color-accent-hover: oklch(0.8640 0.0510 286.5198);
-  --color-card: oklch(0.2406 0.0228 284.5558);
+  /* ── Dual-mode theme tokens (default: Lavender Dark) ─────────────────────
+     Overridden per [data-theme][data-mode] below. */
+  --color-background: #0e0e14;
+  --color-foreground: #eeeaf7;
+  --color-muted: color-mix(in srgb, #eeeaf7 50%, #938ea8);
+  --color-faint: #938ea8;
+  --color-line: rgba(167, 155, 235, 0.22);
+  --color-line-strong: color-mix(in srgb, #a79beb 48%, rgba(167, 155, 235, 0.22));
+  --color-accent: #a79beb;
+  --color-accent-hover: color-mix(in srgb, #a79beb 72%, #eeeaf7);
+  --color-card: rgba(28, 27, 38, 0.58);
 
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, sans-serif;
@@ -36,10 +30,179 @@
   --width-wide: 1020px;
   --spacing-gutter: 1.25rem;
 
-  /* Contribution grid. A full year sits in the 620px text column at 9px cells
-     with a 2px gap (581px); 9/3 or 10/3 overflow it. */
-  --gh-cell: 9px;
+  /* Contribution grid. Fits inside a 620px padded glass card at 8.5px cells
+     with a 2px gap (554.5px grid + day labels <= 588px). */
+  --gh-cell: 8.5px;
   --gh-gap: 2px;
+}
+
+:root {
+  --gh-cell-0: color-mix(in srgb, rgba(167, 155, 235, 0.22) 42%, transparent);
+}
+
+html[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+html[data-mode="light"] {
+  color-scheme: light;
+}
+
+/* ── 6 Dual-Mode Themes (Amber, Nord, Tokyo, Rosé, Gruvbox, Lavender) ──── */
+html[data-theme="amber"][data-mode="dark"] {
+  --color-background: #0b0a09;
+  --color-foreground: #f2ede4;
+  --color-muted: color-mix(in srgb, #f2ede4 50%, #9b9182);
+  --color-faint: #9b9182;
+  --color-line: rgba(212, 163, 89, 0.22);
+  --color-line-strong: color-mix(in srgb, #d4a359 48%, rgba(212, 163, 89, 0.22));
+  --color-accent: #d4a359;
+  --color-accent-hover: color-mix(in srgb, #d4a359 72%, #f2ede4);
+  --color-card: rgba(26, 23, 19, 0.58);
+  --gh-cell-0: color-mix(in srgb, rgba(212, 163, 89, 0.22) 42%, transparent);
+}
+
+html[data-theme="amber"][data-mode="light"] {
+  --color-background: #f7f2e8;
+  --color-foreground: #1f1a14;
+  --color-muted: color-mix(in srgb, #1f1a14 50%, #6e6253);
+  --color-faint: #6e6253;
+  --color-line: rgba(122, 90, 48, 0.24);
+  --color-line-strong: color-mix(in srgb, #9a6b2f 48%, rgba(122, 90, 48, 0.24));
+  --color-accent: #9a6b2f;
+  --color-accent-hover: color-mix(in srgb, #9a6b2f 72%, #1f1a14);
+  --color-card: rgba(235, 227, 212, 0.65);
+  --gh-cell-0: color-mix(in srgb, rgba(122, 90, 48, 0.24) 42%, transparent);
+}
+
+html[data-theme="nord"][data-mode="dark"] {
+  --color-background: #242933;
+  --color-foreground: #eceff4;
+  --color-muted: color-mix(in srgb, #eceff4 50%, #9aa5b8);
+  --color-faint: #9aa5b8;
+  --color-line: rgba(136, 192, 208, 0.22);
+  --color-line-strong: color-mix(in srgb, #88c0d0 48%, rgba(136, 192, 208, 0.22));
+  --color-accent: #88c0d0;
+  --color-accent-hover: color-mix(in srgb, #88c0d0 72%, #eceff4);
+  --color-card: rgba(46, 52, 64, 0.60);
+  --gh-cell-0: color-mix(in srgb, rgba(136, 192, 208, 0.22) 42%, transparent);
+}
+
+html[data-theme="nord"][data-mode="light"] {
+  --color-background: #eceff4;
+  --color-foreground: #2e3440;
+  --color-muted: color-mix(in srgb, #2e3440 50%, #5d677a);
+  --color-faint: #5d677a;
+  --color-line: rgba(76, 86, 106, 0.22);
+  --color-line-strong: color-mix(in srgb, #5e81ac 48%, rgba(76, 86, 106, 0.22));
+  --color-accent: #5e81ac;
+  --color-accent-hover: color-mix(in srgb, #5e81ac 72%, #2e3440);
+  --color-card: rgba(229, 233, 240, 0.68);
+  --gh-cell-0: color-mix(in srgb, rgba(76, 86, 106, 0.22) 42%, transparent);
+}
+
+html[data-theme="tokyo"][data-mode="dark"] {
+  --color-background: #13141c;
+  --color-foreground: #c0caf5;
+  --color-muted: color-mix(in srgb, #c0caf5 50%, #787c99);
+  --color-faint: #787c99;
+  --color-line: rgba(122, 162, 247, 0.22);
+  --color-line-strong: color-mix(in srgb, #bb9af7 48%, rgba(122, 162, 247, 0.22));
+  --color-accent: #bb9af7;
+  --color-accent-hover: color-mix(in srgb, #bb9af7 72%, #c0caf5);
+  --color-card: rgba(26, 27, 38, 0.62);
+  --gh-cell-0: color-mix(in srgb, rgba(122, 162, 247, 0.22) 42%, transparent);
+}
+
+html[data-theme="tokyo"][data-mode="light"] {
+  --color-background: #e6e7ed;
+  --color-foreground: #272b42;
+  --color-muted: color-mix(in srgb, #272b42 50%, #5c607a);
+  --color-faint: #5c607a;
+  --color-line: rgba(55, 96, 191, 0.22);
+  --color-line-strong: color-mix(in srgb, #3760bf 48%, rgba(55, 96, 191, 0.22));
+  --color-accent: #3760bf;
+  --color-accent-hover: color-mix(in srgb, #3760bf 72%, #272b42);
+  --color-card: rgba(213, 214, 219, 0.65);
+  --gh-cell-0: color-mix(in srgb, rgba(55, 96, 191, 0.22) 42%, transparent);
+}
+
+html[data-theme="rose"][data-mode="dark"] {
+  --color-background: #191724;
+  --color-foreground: #e0def4;
+  --color-muted: color-mix(in srgb, #e0def4 50%, #908caa);
+  --color-faint: #908caa;
+  --color-line: rgba(235, 188, 186, 0.22);
+  --color-line-strong: color-mix(in srgb, #ebbcba 48%, rgba(235, 188, 186, 0.22));
+  --color-accent: #ebbcba;
+  --color-accent-hover: color-mix(in srgb, #ebbcba 72%, #e0def4);
+  --color-card: rgba(31, 29, 46, 0.62);
+  --gh-cell-0: color-mix(in srgb, rgba(235, 188, 186, 0.22) 42%, transparent);
+}
+
+html[data-theme="rose"][data-mode="light"] {
+  --color-background: #faf4ed;
+  --color-foreground: #575279;
+  --color-muted: color-mix(in srgb, #575279 50%, #797593);
+  --color-faint: #797593;
+  --color-line: rgba(144, 122, 169, 0.22);
+  --color-line-strong: color-mix(in srgb, #907aa9 48%, rgba(144, 122, 169, 0.22));
+  --color-accent: #907aa9;
+  --color-accent-hover: color-mix(in srgb, #907aa9 72%, #575279);
+  --color-card: rgba(242, 233, 225, 0.68);
+  --gh-cell-0: color-mix(in srgb, rgba(144, 122, 169, 0.22) 42%, transparent);
+}
+
+html[data-theme="gruvbox"][data-mode="dark"] {
+  --color-background: #1d2021;
+  --color-foreground: #ebdbb2;
+  --color-muted: color-mix(in srgb, #ebdbb2 50%, #a89984);
+  --color-faint: #a89984;
+  --color-line: rgba(215, 153, 33, 0.24);
+  --color-line-strong: color-mix(in srgb, #d79921 48%, rgba(215, 153, 33, 0.24));
+  --color-accent: #d79921;
+  --color-accent-hover: color-mix(in srgb, #d79921 72%, #ebdbb2);
+  --color-card: rgba(40, 40, 40, 0.62);
+  --gh-cell-0: color-mix(in srgb, rgba(215, 153, 33, 0.24) 42%, transparent);
+}
+
+html[data-theme="gruvbox"][data-mode="light"] {
+  --color-background: #fbf1c7;
+  --color-foreground: #3c3836;
+  --color-muted: color-mix(in srgb, #3c3836 50%, #665c54);
+  --color-faint: #665c54;
+  --color-line: rgba(143, 63, 113, 0.22);
+  --color-line-strong: color-mix(in srgb, #b57614 48%, rgba(143, 63, 113, 0.22));
+  --color-accent: #b57614;
+  --color-accent-hover: color-mix(in srgb, #b57614 72%, #3c3836);
+  --color-card: rgba(235, 219, 178, 0.62);
+  --gh-cell-0: color-mix(in srgb, rgba(143, 63, 113, 0.22) 42%, transparent);
+}
+
+html[data-theme="lavender"][data-mode="dark"] {
+  --color-background: #0e0e14;
+  --color-foreground: #eeeaf7;
+  --color-muted: color-mix(in srgb, #eeeaf7 50%, #938ea8);
+  --color-faint: #938ea8;
+  --color-line: rgba(167, 155, 235, 0.22);
+  --color-line-strong: color-mix(in srgb, #a79beb 48%, rgba(167, 155, 235, 0.22));
+  --color-accent: #a79beb;
+  --color-accent-hover: color-mix(in srgb, #a79beb 72%, #eeeaf7);
+  --color-card: rgba(28, 27, 38, 0.58);
+  --gh-cell-0: color-mix(in srgb, rgba(167, 155, 235, 0.22) 42%, transparent);
+}
+
+html[data-theme="lavender"][data-mode="light"] {
+  --color-background: #f6f4ee;
+  --color-foreground: #1e2028;
+  --color-muted: color-mix(in srgb, #1e2028 50%, #606478);
+  --color-faint: #606478;
+  --color-line: rgba(82, 91, 136, 0.22);
+  --color-line-strong: color-mix(in srgb, #525b88 48%, rgba(82, 91, 136, 0.22));
+  --color-accent: #525b88;
+  --color-accent-hover: color-mix(in srgb, #525b88 72%, #1e2028);
+  --color-card: rgba(234, 230, 221, 0.65);
+  --gh-cell-0: color-mix(in srgb, rgba(82, 91, 136, 0.22) 42%, transparent);
 }
 
 @layer base {
@@ -63,6 +226,7 @@
     font-size: 16px;
     line-height: 1.65;
     min-height: 100vh;
+    transition: background-color 0.25s ease;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     /* Pools behind the page heading rather than sitting off the top edge —
@@ -78,6 +242,14 @@
       transparent 72%
     );
     background-repeat: no-repeat;
+  }
+
+  html[data-mode="light"] body {
+    background-image: radial-gradient(
+      min(38rem, 80vw) min(20rem, 42vw) at 38% 5rem,
+      --alpha(var(--color-accent) / 8%),
+      transparent 72%
+    );
   }
 
   ::selection {
@@ -173,7 +345,7 @@
   .prose p,
   .prose ul,
   .prose ol {
-    color: #d4d4d4;
+    color: color-mix(in srgb, var(--color-foreground) 85%, var(--color-faint));
     text-wrap: pretty;
   }
 
@@ -205,7 +377,8 @@
 
   .prose pre {
     background: var(--color-card);
-    border: 1px solid var(--color-line);
+    border: 1px dashed var(--color-line);
+    border-radius: 10px;
     padding: 1rem 1.15rem;
     overflow-x: auto;
     font-size: 0.9rem;
@@ -216,6 +389,7 @@
     font-size: 0.875em;
     background: var(--color-card);
     border: 1px solid var(--color-line);
+    border-radius: 4px;
     padding: 0.1em 0.4em;
   }
 
@@ -352,21 +526,29 @@ html[data-motion] [data-sweep][data-revealed] > * {
   top: 0;
   left: 0;
   z-index: -1;
-  width: 38rem;
-  height: 38rem;
-  margin: -19rem 0 0 -19rem;
+  width: 42rem;
+  height: 42rem;
+  margin: -21rem 0 0 -21rem;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s ease;
-  /* 8%, not the 12% this was tuned to on its own — it now rides on top of the
-     14% wash behind the heading, and the two add where they overlap. */
+  transition: opacity 0.45s ease;
+  /* Multi-stop radial gradient gives soft falloff with zero blur filter pass. */
   background: radial-gradient(
     circle,
-    --alpha(var(--color-accent) / 10%),
-    transparent 63%
+    --alpha(var(--color-accent) / 9%) 0%,
+    --alpha(var(--color-accent) / 3.5%) 34%,
+    transparent 68%
   );
-  filter: blur(50px);
   will-change: transform;
+}
+
+html[data-mode="light"] .cursor-glow {
+  background: radial-gradient(
+    circle,
+    --alpha(var(--color-accent) / 5.5%) 0%,
+    --alpha(var(--color-accent) / 2%) 34%,
+    transparent 68%
+  );
 }
 
 @media (hover: none), (prefers-reduced-motion: reduce) {

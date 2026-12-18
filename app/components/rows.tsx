@@ -14,7 +14,7 @@ export function ProjectRow({ project }: { project: Project }) {
         <span className={s.rowTitle}>{project.name}</span>
         <span className={s.rowMeta}>{project.slug ? "→" : "↗"}</span>
       </div>
-      <p className={s.rowDesc}>{project.description}</p>
+      <p className={s.rowDescRule}>{project.description}</p>
       <div className={s.tags}>
         {project.stack.map((tech) => (
           <span key={tech} className={s.tag}>
@@ -54,7 +54,7 @@ export function MentionRow({ mention }: { mention: Mention }) {
         <span className={s.rowTitle}>{mention.title}</span>
         <span className={s.rowMeta}>{formatDate(mention.date)}</span>
       </div>
-      <p className={s.rowDesc}>{mention.note}</p>
+      <p className={s.rowDescRule}>{mention.note}</p>
       {mention.quote && <p className={s.rowQuote}>&ldquo;{mention.quote}&rdquo;</p>}
       <div className={s.tags}>
         <span className={s.tag}>{mention.publisher}</span>

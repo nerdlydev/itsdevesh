@@ -104,14 +104,11 @@ export async function Now() {
         <span className={s.sectionAll}>updated {updatedLabel(nowUpdated)}</span>
       </div>
 
-      <dl className="breakout grid gap-x-10 sm:grid-cols-2">
+      <dl className="breakout grid gap-3 sm:grid-cols-2">
         {entries.map((entry) => {
           const external = entry.href?.startsWith("http");
           return (
-            <div
-              key={entry.label}
-              className="border-b border-dashed border-line py-3"
-            >
+            <div key={entry.label} className={s.glassCard}>
               {/* label left, live-data controls and credit right — keeps the
                   entry to three lines however much is attached to it */}
               <dt className="flex items-baseline justify-between gap-3 font-mono text-[0.62rem] lowercase tracking-wide text-faint">

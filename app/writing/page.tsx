@@ -37,7 +37,7 @@ export default function WritingIndex() {
                   <span className={s.rowMeta}>{formatDate(post.date)}</span>
                 </div>
                 {post.description && (
-                  <p className={s.rowDesc}>{post.description}</p>
+                  <p className={s.rowDescRule}>{post.description}</p>
                 )}
               </Link>
             ))}

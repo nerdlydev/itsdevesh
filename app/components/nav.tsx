@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemePicker } from "./theme-picker";
 
 // Persistent across routes so switching tabs swaps only the content below —
 // it should read as one site, not as navigating away.
@@ -15,11 +16,11 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main" className="sticky top-0 z-10">
+    <nav aria-label="Main" className="sticky top-0 z-10 border-b border-dashed border-line">
       {/* the frosted panel, on its own layer so it can fade in on scroll while
           the links stay put — see .nav-surface in globals */}
       <span aria-hidden="true" className="nav-surface" />
-      <div className="mx-auto flex w-full max-w-(--width-wide) gap-6 px-gutter py-[1.1rem]">
+      <div className="mx-auto flex w-full max-w-(--width-wide) items-center gap-4 px-gutter py-[1.1rem] sm:gap-6">
         {items.map((item) => {
           const active =
             item.href === "/"
@@ -42,6 +43,7 @@ export function Nav() {
             </Link>
           );
         })}
+        <ThemePicker />
       </div>
 
       {/* reading position — drawn from the scroll offset in CSS, see globals */}

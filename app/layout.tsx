@@ -7,13 +7,17 @@ import { CursorGlow } from "./components/cursor-glow";
 import { MusicPlayer } from "./components/spotify-tracks";
 import { Nav } from "./components/nav";
 import { Reveal } from "./components/reveal";
+import {
+  DEFAULT_MODE,
+  DEFAULT_THEME,
+  MODE_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+} from "../lib/themes";
 import "./globals.css";
 
 // Runs before the body paints, so scroll-reveal targets start hidden without a
-// flash of the final layout first. Gated on the motion preference here — the
-// CSS never hides anything unless this attribute lands, which also means a
-// visitor with JS off sees the whole page rather than a blank column.
-const armMotion = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-motion","")}catch(e){}`;
+// flash of the final layout first and saved theme/mode apply without flicker.
+const bootPreferences = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-motion","");var t=localStorage.getItem("${THEME_STORAGE_KEY}");var m=localStorage.getItem("${MODE_STORAGE_KEY}");if(t&&/^(amber|nord|tokyo|rose|gruvbox|lavender)$/.test(t))document.documentElement.dataset.theme=t;if(m==="dark"||m==="light")document.documentElement.dataset.mode=m;}catch(e){}`;
 
 // Display face for headings — mono stays for metadata, sans for body copy.
 const serif = Instrument_Serif({
@@ -54,8 +58,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#191921",
-  colorScheme: "dark",
+  themeColor: "#0e0e14",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -65,11 +69,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // has to be in place for the first paint, so it can't match the server HTML
     <html
       lang="en"
+      data-theme={DEFAULT_THEME}
+      data-mode={DEFAULT_MODE}
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: armMotion }} />
+        <script dangerouslySetInnerHTML={{ __html: bootPreferences }} />
         <CursorGlow />
         <Nav />
         {children}
